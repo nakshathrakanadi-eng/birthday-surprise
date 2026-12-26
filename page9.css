@@ -1,0 +1,165 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    background: #241b19;
+}
+
+/* BLURRED BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -15px;
+
+    background-image: url("./images/page6.png");
+    background-size: cover;
+    background-position: center;
+
+    filter: blur(7px);
+    transform: scale(1.05);
+
+    z-index: -2;
+}
+
+/* WARM LIGHTING */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255, 218, 150, 0.35) 0%,
+        rgba(255, 190, 110, 0.12) 45%,
+        rgba(0, 0, 0, 0.55) 100%
+    );
+
+    z-index: -1;
+}
+
+/* LETTER AREA */
+
+.letter-container {
+    width: 750px;
+    max-width: 90%;
+    margin: 40px auto;
+    padding: 35px 45px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    box-shadow: none;
+
+    animation: appear 2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADING */
+
+.letter-container h1 {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #772d35;
+    margin-bottom: 25px;
+}
+
+/* LETTER TEXT */
+
+.letter-content {
+    font-family: 'Caveat', cursive;
+    color: #54272a;
+    font-size: 23px;
+    line-height: 1.4;
+}
+
+.letter-content p {
+    margin-bottom: 17px;
+    min-height: 20px;
+}
+
+/* FINAL MESSAGE */
+
+.final-message {
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    color: #a21d42;
+    text-align: center;
+    margin-top: 25px;
+    text-shadow: 0 0 8px rgba(255, 100, 130, 0.3);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .letter-container {
+        padding: 25px 20px;
+    }
+
+    .letter-container h1 {
+        font-size: 23px;
+    }
+
+    .letter-content {
+        font-size: 20px;
+    }
+
+    .final-message {
+        font-size: 27px;
+    }
+}
+.back-btn {
+    position: fixed !important;
+    bottom: 25px;
+    left: 30px;
+
+    display: inline-block;
+    padding: 12px 22px;
+
+    background: #8b2635;
+    color: white;
+
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    text-decoration: none;
+
+    border: 2px solid #ffd6b0;
+    border-radius: 30px;
+
+    z-index: 99999;
+    visibility: visible;
+    opacity: 1;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    transform: scale(1.1);
+    background: #a21d42;
+}

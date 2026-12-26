@@ -1,0 +1,128 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+
+    background-image: url("./images/coupon1.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+/* COUPON ARRANGEMENT */
+
+.coupon-container {
+    width: 100%;
+    height: 100vh;
+
+    display: grid;
+    grid-template-columns: repeat(2, 280px);
+    grid-template-rows: repeat(2, 200px);
+
+    justify-content: center;
+    align-content: center;
+
+    gap: 25px 40px;
+}
+
+/* INDIVIDUAL COUPONS */
+
+.coupon {
+    width: 580px;
+    height: 200px;
+
+    object-fit: contain;
+
+    cursor: pointer;
+
+    transition: transform 0.4s ease,
+                filter 0.4s ease;
+
+    z-index: 2;
+}
+
+/* POP-UP EFFECT */
+
+.coupon:hover {
+    transform: scale(1.15) rotate(-3deg);
+
+    filter: drop-shadow(0 12px 15px rgba(0,0,0,0.45));
+
+    z-index: 5;
+}
+
+/* NEXT BUTTON */
+
+.next-btn {
+    position: fixed;
+
+    right: 40px;
+    bottom: 30px;
+
+    color: #ff6b9d;
+    font-size: 50px;
+    font-weight: bold;
+
+    text-decoration: none;
+    text-shadow: 2px 2px 8px black;
+
+    transition: 0.3s ease;
+
+    z-index: 10;
+}
+
+.next-btn:hover {
+    transform: translateX(10px);
+    color: #ffb6c1;
+}
+/* Individual coupon sizes */
+
+.coupon1 {
+    width: 2000px;
+}
+
+.coupon2 {
+    width: 2000px;
+}
+
+.coupon3 {
+    width: 2000px;
+}
+
+.coupon4 {
+    width: 1000px;
+}
+.coupon1 {
+    position: relative;
+    left: -930px;
+    top: 100px;
+}
+
+.coupon2 {
+    position: relative;
+    left: -700px;
+    top: 95px;
+}
+
+.coupon3 {
+    position: relative;
+    left: -930px;
+    top: 100px;
+}
+
+.coupon4 {
+    position: relative;
+    left: -200px;
+    top: 100px;
+}

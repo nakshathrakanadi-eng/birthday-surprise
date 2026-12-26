@@ -1,0 +1,203 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background-image: url("./images/page6.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    overflow-x: hidden;
+}
+.collage-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #efe7ea;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.heart-collage {
+    width: 760px;
+    height: 550px;
+    position: relative;
+}
+
+/* COMMON PHOTO STYLE */
+
+.photo {
+    position: absolute;
+    object-fit: cover;
+    background: white;
+    padding: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.22);
+    opacity: 0;
+
+    transition:
+        transform 0.9s cubic-bezier(.17,.67,.35,1.4),
+        opacity 0.6s ease;
+}
+
+/* TOP LEFT CURVE */
+
+.photo2 {
+    width: 180px;
+    height: 180px;
+    left: 95px;
+    top: 5px;
+    transform: rotate(-7deg) scale(0);
+}
+
+/* TOP RIGHT CURVE */
+
+.photo3 {
+    width: 180px;
+    height: 180px;
+    left:490px;
+    top: 5px;
+    transform: rotate(7deg) scale(0);
+}
+
+/* LEFT SIDE */
+
+.photo1 {
+    width: 150px;
+    height: 205px;
+    left: -65px;
+    top: 105px;
+    transform: rotate(-9deg) scale(0);
+}
+
+/* RIGHT SIDE */
+
+.photo5 {
+    width: 150px;
+    height: 205px;
+    left: 685px;
+    top: 105px;
+    transform: rotate(9deg) scale(0);
+}
+
+/* CENTRE PHOTO */
+
+.photo4 {
+    width: 175px;
+    height: 217.5px;
+    left: 297px;
+    top: 105px;
+    transform: rotate(2deg) scale(0);
+    z-index: 3;
+}
+
+/* LOWER LEFT */
+
+.photo6 {
+    width: 180px;
+    height: 180px;
+    left: 95px;
+    top: 220px;
+    transform: rotate(7deg) scale(0);
+}
+
+/* LOWER RIGHT */
+
+.photo7 {
+    width: 180px;
+    height: 180px;
+    left: 490px;
+    top: 220px;
+    transform: rotate(-7deg) scale(0);
+}
+
+/* HEART TIP */
+
+.photo8 {
+    width: 170px;
+    height: 215px;
+    left: 295px;
+    top: 345px;
+    transform: rotate(-3deg) scale(0);
+    z-index: 4;
+}
+
+/* ANIMATION */
+
+.photo.show {
+    opacity: 1;
+}
+
+.photo1.show {
+    transform: rotate(0deg) scale(1);
+}
+
+.photo2.show {
+    transform: rotate(0deg) scale(1);
+}
+
+.photo3.show {
+    transform: rotate(0deg) scale(1);
+}
+
+.photo4.show {
+    transform: rotate(0deg) scale(1);
+}
+
+.photo5.show {
+    transform: rotate(0deg) scale(1);
+}
+
+.photo6.show {
+    transform: rotate(0deg) scale(1);
+}
+
+.photo7.show {
+    transform: rotate(0deg) scale(1);
+}
+
+.photo8.show {
+    transform: rotate(0deg) scale(1);
+}
+
+/* BOTTOM TEXT */
+
+.bottom-text {
+    font-family: Georgia, serif;
+    color: #e6d9de;
+    font-size: 20px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* NEXT BUTTON */
+
+.next-btn {
+    position: fixed;
+    right: 40px;
+    bottom: 30px;
+    color: #c6537d;
+    font-size: 45px;
+    font-weight: bold;
+    text-decoration: none;
+    z-index: 10;
+    transition: 0.3s;
+}
+
+.next-btn:hover {
+    transform: translateX(8px);
+}

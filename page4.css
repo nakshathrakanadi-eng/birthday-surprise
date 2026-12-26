@@ -1,0 +1,96 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    background-image: url("./images/Silver Spiderwebs on Black Paper.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 15px;
+}
+
+.yes-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: yesPop 1s ease forwards;
+}
+
+.yes-gwen img {
+    width: 380px;
+    height: auto;
+    object-fit: contain;
+    animation: gwenPop 1.2s ease;
+}
+
+.yes-content h1 {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(50px, 7vw, 85px);
+    color: #b60923;
+    margin: 20px 0 30px;
+    text-shadow: 3px 3px 0 #f2c5c9;
+}
+
+.continue-btn {
+    background: #263f69;
+    color: white;
+    padding: 15px 45px;
+    border: 2px solid white;
+    border-radius: 30px;
+    font-family: 'Bangers', cursive;
+    font-size: 27px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.continue-btn:hover {
+    transform: translateY(-5px) scale(1.08);
+}
+
+@keyframes yesPop {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes gwenPop {
+    0% {
+        transform: scale(0);
+    }
+
+    70% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .yes-gwen img {
+        width: 260px;
+    }
+
+    .yes-content h1 {
+        font-size: 48px;
+    }
+}

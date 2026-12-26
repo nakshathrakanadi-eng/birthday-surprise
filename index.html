@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Surprise ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fbc2eb, #fbc2eb);
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 45px 35px;
+            border-radius: 25px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+        }
+
+        .emoji {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #d94f91;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #f3a6cc;
+            border-radius: 12px;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #e875ad;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #d94f91;
+            transform: scale(1.03);
+        }
+
+        #message {
+            color: #e04475;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+<audio id="backgroundMusic" src="css/images/co2.mp3" preload="auto"></audio>
+    <div class="container">
+
+        <div class="emoji">🎁</div>
+
+        <h1>A Little Surprise!</h1>
+
+        <p>Someone has prepared something special for you. ❤️</p>
+
+        <input type="password" id="password"
+            placeholder="Enter your secret password">
+
+        <button onclick="checkPassword()">Unlock Surprise ✨</button>
+
+        <p id="message"></p>
+
+    </div>
+
+    <script>
+       function checkPassword() {
+    const correctPassword = "051126";
+    const enteredPassword = document.getElementById("password").value;
+
+    if (enteredPassword === correctPassword) {
+        sessionStorage.setItem("musicStarted", "true");
+        sessionStorage.setItem("musicTime", "0");
+
+        const music = document.getElementById("backgroundMusic");
+
+        music.play().then(() => {
+            setTimeout(() => {
+                window.location.href = "page2.html";
+            }, 300);
+        }).catch(() => {
+            window.location.href = "page2.html";
+        });
+
+    } else {
+        document.getElementById("message").textContent =
+            "Oops! Wrong password. Try again! ❤️";
+    }
+}
+        
+    </script>
+<script src="css/js/music.js"></script>
+</body>
+</html>
